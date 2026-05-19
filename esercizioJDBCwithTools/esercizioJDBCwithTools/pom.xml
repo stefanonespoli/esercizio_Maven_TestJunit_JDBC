@@ -17,7 +17,6 @@
     </properties>
 
     <dependencies>
-        <!-- Dipendenza per i Test (Scope: test) -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
@@ -25,7 +24,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Dipendenza Database PostgreSQL (Scope: runtime - richiesto dalla consegna!) -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
@@ -36,7 +34,7 @@
 
     <build>
         <plugins>
-            <!-- Plugin per la Compilazione -->
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -47,14 +45,14 @@
                 </configuration>
             </plugin>
 
-            <!-- Surefire Plugin per l'esecuzione dei Test automatici -->
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.1.2</version>
             </plugin>
 
-            <!-- Assembly Plugin per creare il pacchetto JAR con tutte le dipendenze incluse -->
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
@@ -62,7 +60,6 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <!-- Indica a Maven qual è la classe con il metodo main per l'avvio -->
                             <mainClass>userinterface.GestioneMain</mainClass>
                         </manifest>
                     </archive>
@@ -73,7 +70,6 @@
                 <executions>
                     <execution>
                         <id>make-assembly</id>
-                        <!-- Associa la creazione del pacchetto alla fase "package" di Maven -->
                         <phase>package</phase>
                         <goals>
                             <goal>single</goal>
