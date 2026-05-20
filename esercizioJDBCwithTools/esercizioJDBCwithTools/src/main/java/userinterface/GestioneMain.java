@@ -4,12 +4,17 @@ import java.io.*;
 import bl.UtenteController;
 import model.Utente;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class GestioneMain 
 {
+
+    private final static Logger LOG = LogManager.getLogger(GestioneMain.class);
+
     public static void main(String[] args) 
     {
-        
+
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         UtenteController controller = new UtenteController();
         String testo = null;
@@ -21,6 +26,7 @@ public class GestioneMain
         Utente utenteTemp = null;
         List<Utente> listaUtenti = null;
 
+        LOG.info("PROGRAMMA AVVIATo - in attesa di comandi per procedere");
         System.out.println("PROGRAMMA AVVIATO. Comandi: ADD, DELETE, TIMBRA, PRINT, STOP");
         
         try 
@@ -30,6 +36,7 @@ public class GestioneMain
             {
                 if (testo.equalsIgnoreCase("STOP")) 
                 {
+                    LOG.info("Ricevuto comando di STOP, chiusura applicazione");
                     break;
                 }
 
@@ -57,7 +64,7 @@ public class GestioneMain
                             matricolaInput = Integer.parseInt(in.readLine());
                             
                             utenteTemp = controller.timbra(matricolaInput);
-                            System.out.println("Totale Timbrature <" + matricolaInput + "> " + utenteTemp.getTimbrature());
+                            System.out.println("Totale timbrature <" + matricolaInput + "> " + utenteTemp.getTimbrature());
                             break;
 
                         case "DELETE":
@@ -89,22 +96,26 @@ public class GestioneMain
                             break;
 
                         default:
-                            System.out.println("Comando non valido");
+                            System.out.println("comando non valido");
                     }
                 } 
                 catch (Exception e) 
                 {
+
+                    LOG.error("errore durante l'esecuzione del comando {}", testo, e);
+                    
                     // stampa il messaggio di errore che arriva dal business logic Layer
-                    System.out.println(e.getMessage());
+                    System.out.println("Messaggio d'errore: " + e.getMessage());
                 }
                 
                 System.out.println("Inserire nuovo comando : ADD, DELETE, TIMBRA, PRINT, STOP");
-                System.out.print("Scelta: ");
+                System.out.println("Scelta: ");
             }
         } 
         catch (IOException e) 
         {
-            e.printStackTrace(); 
+
+            LOG.error("Errore di input/output nel main", e); 
         }
     }
 }
