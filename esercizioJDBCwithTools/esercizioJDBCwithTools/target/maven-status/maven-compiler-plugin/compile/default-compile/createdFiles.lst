@@ -1,4 +1,6 @@
 userinterface\GestioneMain.class
 dao\UtenteDAO.class
-bl\UtenteController.class
+userinterface\ConsoleMenu.class
+bl\UtenteLogic.class
 model\Utente.class
+config\DBConfigurer.class

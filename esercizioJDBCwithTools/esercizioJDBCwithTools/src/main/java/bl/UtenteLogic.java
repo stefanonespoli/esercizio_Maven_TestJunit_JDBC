@@ -2,11 +2,18 @@ package bl;
 
 import dao.UtenteDAO;
 import model.Utente;
+import config.DBConfigurer;
 import java.util.List;
 
-public class UtenteController 
+public class UtenteLogic 
 {
-    private UtenteDAO dao = new UtenteDAO();
+    private final UtenteDAO dao;
+
+    // riceve il configurer e lo passa al DAO
+    public UtenteLogic(DBConfigurer dbConfigurer) 
+    {
+        this.dao = new UtenteDAO(dbConfigurer);
+    }
 
     public void addUtente(Utente u) throws Exception 
     {
@@ -35,7 +42,6 @@ public class UtenteController
             throw new Exception("ERRORE: Utente non trovato, cancellazione non eseguita");
         }
         dao.delete(matricola);
-
     }
 
     public Utente cerca(int matricola) throws Exception 

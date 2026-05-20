@@ -1,4 +1,6 @@
 C:\Users\pc\eclipse-workspace\esercizi-con-git\esercizioJDBCwithTools\esercizioJDBCwithTools\src\main\java\dao\UtenteDAO.java
 C:\Users\pc\eclipse-workspace\esercizi-con-git\esercizioJDBCwithTools\esercizioJDBCwithTools\src\main\java\userinterface\GestioneMain.java
-C:\Users\pc\eclipse-workspace\esercizi-con-git\esercizioJDBCwithTools\esercizioJDBCwithTools\src\main\java\bl\UtenteController.java
+C:\Users\pc\eclipse-workspace\esercizi-con-git\esercizioJDBCwithTools\esercizioJDBCwithTools\src\main\java\config\DBConfigurer.java
+C:\Users\pc\eclipse-workspace\esercizi-con-git\esercizioJDBCwithTools\esercizioJDBCwithTools\src\main\java\userinterface\ConsoleMenu.java
 C:\Users\pc\eclipse-workspace\esercizi-con-git\esercizioJDBCwithTools\esercizioJDBCwithTools\src\main\java\model\Utente.java
+C:\Users\pc\eclipse-workspace\esercizi-con-git\esercizioJDBCwithTools\esercizioJDBCwithTools\src\main\java\bl\UtenteLogic.java
