@@ -9,10 +9,16 @@ public class UtenteLogic
 {
     private final UtenteDAO dao;
 
-    // riceve il configurer e lo passa al DAO
+    //Costruttore: riceve il configurer e lo passa al DAO
     public UtenteLogic(DBConfigurer dbConfigurer) 
     {
         this.dao = new UtenteDAO(dbConfigurer);
+    }
+    
+ // NUOVO COSTRUTTORE PER I TEST: per passare un DAO configurato per i test
+    public UtenteLogic(UtenteDAO dao) 
+    {
+        this.dao = dao;
     }
 
     public void addUtente(Utente u) throws Exception 
