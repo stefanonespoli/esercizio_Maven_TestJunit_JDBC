@@ -9,7 +9,6 @@ import org.apache.logging.log4j.Logger;
 
 public class UtenteDAO 
 {
-    // DICHIARAZIONE LOGGER DI LIVELLO DEBUG (configurato via xml)
     private final static Logger LOG = LogManager.getLogger(UtenteDAO.class);
     private final DBConfigurer dbConfigurer;
 

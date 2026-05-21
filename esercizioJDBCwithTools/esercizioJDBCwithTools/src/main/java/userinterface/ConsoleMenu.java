@@ -9,7 +9,7 @@ import org.apache.logging.log4j.Logger;
 
 public class ConsoleMenu
 {
-    // DICHIARAZIONE LOGGER PER LA INTERFACCIA UTENTE
+
     private final static Logger LOG = LogManager.getLogger(ConsoleMenu.class);
     private final UtenteLogic logic;
 
@@ -105,7 +105,7 @@ public class ConsoleMenu
                 catch (NumberFormatException e) 
                 {
                     LOG.error("Input numerico non valido inserito dall'utente per il comando: {}", testo, e);
-                    System.out.println("MESSAGGIO PER L'UTENTE: Hai inserito caratteri non validi.");
+                    System.out.println("MESSAGGIO PER L'UTENTE: Hai inserito caratteri non validi");
                 }
                 catch (Exception e) 
                 {
@@ -119,7 +119,7 @@ public class ConsoleMenu
         } 
         catch (IOException e) 
         {
-            LOG.error("Errore critico di I/O nel menu a console", e);
+            LOG.error("Errore di I/O nel menu a console", e);
         }
     }
 }
