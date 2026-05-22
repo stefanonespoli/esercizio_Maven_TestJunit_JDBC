@@ -15,7 +15,8 @@ public class UtenteDAOIntegrationTest {
     @Test
     public void testInserimentoECompatibilitaDatabase() throws SQLException {
         // inizializziamo il configurer dicendogli di andare sul DB di test
-        DBConfigurer dbTestConfig = new DBConfigurer("jdbc:postgresql://localhost:5432/gestione_utenti_test");
+        //DBConfigurer dbTestConfig = new DBConfigurer("jdbc:postgresql://localhost:5432/gestione_utenti_test");
+        DBConfigurer dbTestConfig = new DBConfigurer();  //dovrà capirlo da solo con aiuto file di properties
         
         UtenteDAO dao = new UtenteDAO(dbTestConfig);
 
