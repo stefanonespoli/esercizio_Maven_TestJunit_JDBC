@@ -6,9 +6,25 @@ import java.sql.SQLException;
 
 public class DBConfigurer 
 {
-    private final String url = "jdbc:postgresql://localhost:5432/gestione_utenti";
-    private final String user = "postgres";
-    private final String pass = "admin";
+    private String url;
+    private String user;
+    private String pass;
+
+//costruttoe originale
+    public DBConfigurer() 
+    {
+        this.url = "jdbc:postgresql://localhost:5432/gestione_utenti";
+        this.user = "postgres";
+        this.pass = "admin"; 
+    }
+
+//costruttore nel caso si faranno test al database di test
+    public DBConfigurer(String urlDatabaseTest) 
+    {
+        this.url = urlDatabaseTest;
+        this.user = "postgres";
+        this.pass = "admin";
+    }
 
     public Connection getConnection() throws SQLException 
     {
