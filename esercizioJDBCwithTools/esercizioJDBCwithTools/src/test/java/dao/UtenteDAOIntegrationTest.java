@@ -31,7 +31,7 @@ public class UtenteDAOIntegrationTest {
             // inseriamo l'utente nel database reale di test
             dao.insert(utenteDiProva);
 
-            // verifica :Lo riprendiamo dal DB per verificare che la query  funzioni
+            // verifica :lo riprendiamo dal DB per verificare che la query  funzioni
 
             Utente utenteLetto = dao.getByMatricola(matricolaTest);
 

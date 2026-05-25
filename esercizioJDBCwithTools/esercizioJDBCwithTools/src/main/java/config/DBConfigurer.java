@@ -12,7 +12,7 @@ public class DBConfigurer {
     private String user;
     private String pass;
 
-    // Il costruttore vuoto che usa il tuo Main. Adesso carica tutto dal file properties!
+    // costruttore vuoto che carica tutto dal file properties
     public DBConfigurer() {
         Properties props = new Properties();
         
@@ -21,7 +21,7 @@ public class DBConfigurer {
             if (input == null) {
                 throw new RuntimeException("Impossibile trovare il file db.properties!");
             }
-            // Carica le proprietà nel formato non-xml richiesto
+
             props.load(input);
             
             this.url = props.getProperty("db.url");
@@ -33,10 +33,10 @@ public class DBConfigurer {
         }
     }
 
-    // Teniamo questo costruttore vecchio SOLO per non rompere il tuo test di integrazione scritto prima
+    // costruttore per test col DB
     public DBConfigurer(String urlDatabaseTest) {
-        this(); // Chiama prima il caricamento standard per user e pass
-        this.url = urlDatabaseTest; // Sovrascrive solo l'URL se richiesto esplicitamente
+        this(); // chiama prima il caricamento standard per user e pass
+        this.url = urlDatabaseTest; // urldatabse per quello di test
     }
 
     public Connection getConnection() throws SQLException {

@@ -28,7 +28,7 @@ public class UtenteLogicTest
         // preparo l'utente con matricola 9999
         Utente utenteDuplicato = new Utente(9999, "Mario", "Rossi", 5);
 
-        //  daoFinto risponderà che esiste, e UtenteLogic lancerà l'eccezione
+        //  daoFinto dovrebbe risponde che esiste, e UtenteLogic lancerà l'eccezione
         Exception eccezione = assertThrows(Exception.class, () -> {
             logic.addUtente(utenteDuplicato);
         });

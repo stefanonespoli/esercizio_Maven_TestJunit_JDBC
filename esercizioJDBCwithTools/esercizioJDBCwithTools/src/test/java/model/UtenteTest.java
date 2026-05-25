@@ -11,7 +11,6 @@ public class UtenteTest
         // Prepariamo un utente di test
         Utente u = new Utente(1234, "TestNome", "TestCognome", 0);
         
-        // Verifichiamo che i getter restituiscano i valori corretti
         assertEquals(1234, u.getMatricola());
         assertEquals("TestNome", u.getNome());
         assertEquals("TestCognome", u.getCognome());
