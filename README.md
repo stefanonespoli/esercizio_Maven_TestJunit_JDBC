@@ -6,7 +6,7 @@ Password: admin
 
 
 
-Database Principale (Main)
+Database Principale 
 Nome del DB da creare: gestione_utenti
 
 Query di creazione tabella:
