@@ -1,6 +1,0 @@
-userinterface\GestioneMain.class
-dao\UtenteDAO.class
-userinterface\ConsoleMenu.class
-bl\UtenteLogic.class
-model\Utente.class
-config\DBConfigurer.class
