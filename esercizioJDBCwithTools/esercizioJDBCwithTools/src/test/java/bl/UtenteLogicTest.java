@@ -1,34 +1,34 @@
 package bl;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
-
-import dao.UtenteDAOTest;
+import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import dao.UtenteDAO;
 import model.Utente;
 
 public class UtenteLogicTest 
 {
     private UtenteLogic logic;
+    private UtenteDAO daoMockato; //  DAO finto creato da  mockito
 
     @BeforeEach
     public void setUp() 
     {
-        // istanziamo DAO finto 
-        UtenteDAOTest daoFinto = new UtenteDAOTest();
 
-        // lo passiamo alla logica
-        logic = new UtenteLogic(daoFinto);
+        daoMockato = mock(UtenteDAO.class);
+        logic = new UtenteLogic(daoMockato);
     }
 
     @Test
-    public void testAddUtenteDuplicatoLanciaEccezione() 
+    public void testAddUtenteDuplicatoLanciaEccezione() throws Exception 
     {
-        // preparo l'utente con matricola 9999
         Utente utenteDuplicato = new Utente(9999, "Mario", "Rossi", 5);
 
-        //  daoFinto dovrebbe risponde che esiste, e UtenteLogic lancerà l'eccezione
+        when(daoMockato.getByMatricola(9999)).thenReturn(utenteDuplicato);
+
+        // UtenteLogic vedrà che esiste e lancerà l'eccezione
         Exception eccezione = assertThrows(Exception.class, () -> {
             logic.addUtente(utenteDuplicato);
         });
@@ -37,8 +37,10 @@ public class UtenteLogicTest
     }
 
     @Test
-    public void testTimbraUtenteInesistenteLanciaEccezione() 
+    public void testTimbraUtenteInesistenteLanciaEccezione() throws Exception 
     {
+
+        when(daoMockato.getByMatricola(1111)).thenReturn(null);
 
         Exception eccezione = assertThrows(Exception.class, () -> {
             logic.timbra(1111);

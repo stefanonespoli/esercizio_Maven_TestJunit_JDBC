@@ -2,20 +2,14 @@ package bl;
 
 import dao.UtenteDAO;
 import model.Utente;
-import config.DBConfigurer;
 import java.util.List;
 
 public class UtenteLogic 
 {
     private final UtenteDAO dao;
 
-    //Costruttore: riceve il configurer e lo passa al DAO
-    public UtenteLogic(DBConfigurer dbConfigurer) 
-    {
-        this.dao = new UtenteDAO(dbConfigurer);
-    }
-    
- // NUOVO COSTRUTTORE PER I TEST: per passare un DAO configurato per i test
+
+    // questo diventa l'UNICO costruttore della classe, l'iniezione avviene sempre da fuori
     public UtenteLogic(UtenteDAO dao) 
     {
         this.dao = dao;

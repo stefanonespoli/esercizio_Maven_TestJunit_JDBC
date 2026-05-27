@@ -17,7 +17,8 @@ public class DBConfigurer {
         Properties props = new Properties();
         
         // Carica il file dal classpath (pesca in automatico da main o da test a seconda di chi lo lancia)
-        try (InputStream input = getClass().getClassLoader().getResourceAsStream("db.properties")) {
+        // prima era //try (InputStream input = getClass().getClassLoader().getResourceAsStream("db.properties")) {
+        try (InputStream input = getClass().getResourceAsStream("/db.properties")) {
             if (input == null) {
                 throw new RuntimeException("Impossibile trovare il file db.properties!");
             }
